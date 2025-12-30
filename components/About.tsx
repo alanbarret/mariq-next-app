@@ -65,7 +65,7 @@ export default function About() {
 
 
                             {/* Headline */}
-                            <h2 className="font-anton text-[56px] md:text-[88px] leading-[0.9] uppercase text-black relative z-0">
+                            <h2 className="font-anton text-[45px] md:text-[71px] leading-[0.9] uppercase text-black relative z-0">
                                 We Are Full Service Digital Agency <br className="hidden md:block" />
                                 Helping Brands Grow Connect
                                 <span className="inline-block relative w-12 h-12 Md:w-16 md:h-16 mx-2 align-middle -mt-2 rotate-12">

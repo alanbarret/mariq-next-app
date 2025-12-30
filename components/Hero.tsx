@@ -14,7 +14,7 @@ const BRANDS = [
 
 export default function Hero() {
     return (
-        <section className="bg-[var(--token-dark)] min-h-screen pt-32 flex flex-col justify-between overflow-hidden relative">
+        <section className="bg-[var(--token-dark)] min-h-[95vh] pt-40 flex flex-col justify-between overflow-hidden relative">
 
             {/* Background Gradients/Glows (Simulated) */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-purple-900/20 blur-[100px] rounded-full pointer-events-none" />
@@ -27,7 +27,7 @@ export default function Hero() {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-6"
+                    className="mb-10"
                 >
                     <span className="text-[#ff5f2e] font-urbanist font-bold text-sm tracking-widest uppercase">
                         #1 Digital Marketing Agency
@@ -40,8 +40,18 @@ export default function Hero() {
                     {/* Sticker 1: Top Left - "Strategy" (Yellow) */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0, rotate: -20 }}
-                        animate={{ opacity: 1, scale: 1, rotate: -15 }}
-                        transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
+                        animate={{
+                            opacity: 1,
+                            scale: 1,
+                            rotate: -15,
+                            y: [0, -15, 0] // Floating effect
+                        }}
+                        transition={{
+                            opacity: { duration: 0.5, delay: 0.2 },
+                            scale: { duration: 0.5, delay: 0.2, type: "spring" },
+                            rotate: { duration: 0.5, delay: 0.2 },
+                            y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0 }
+                        }}
                         className="absolute -top-6 -left-4 md:-left-24 z-20 hidden md:block"
                     >
                         <div className="bg-[#fdf070] text-black px-6 py-2 rounded-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer transform -rotate-6">
@@ -52,8 +62,18 @@ export default function Hero() {
                     {/* Sticker 2: Top Right - "Proven Success" (Orange) */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0, rotate: 20 }}
-                        animate={{ opacity: 1, scale: 1, rotate: 15 }}
-                        transition={{ duration: 0.5, delay: 0.4, type: "spring" }}
+                        animate={{
+                            opacity: 1,
+                            scale: 1,
+                            rotate: 15,
+                            y: [0, 15, 0]
+                        }}
+                        transition={{
+                            opacity: { duration: 0.5, delay: 0.4 },
+                            scale: { duration: 0.5, delay: 0.4, type: "spring" },
+                            rotate: { duration: 0.5, delay: 0.4 },
+                            y: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }
+                        }}
                         className="absolute -top-10 -right-4 md:-right-32 z-20 hidden md:block"
                     >
                         <div className="bg-[#ff9f73] text-black px-6 py-2 rounded-full border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer transform rotate-12">
@@ -64,8 +84,18 @@ export default function Hero() {
                     {/* Sticker 3: Bottom Left of Results - Image Sticker */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0, rotate: -10 }}
-                        animate={{ opacity: 1, scale: 1, rotate: -5 }}
-                        transition={{ duration: 0.5, delay: 0.5, type: "spring" }}
+                        animate={{
+                            opacity: 1,
+                            scale: 1,
+                            rotate: -5,
+                            y: [0, -10, 0]
+                        }}
+                        transition={{
+                            opacity: { duration: 0.5, delay: 0.5 },
+                            scale: { duration: 0.5, delay: 0.5, type: "spring" },
+                            rotate: { duration: 0.5, delay: 0.5 },
+                            y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }
+                        }}
                         className="absolute bottom-4 left-10 md:left-[22%] z-20 hidden md:block"
                     >
                         <div className="w-20 h-24 bg-white p-1 pb-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transform -rotate-12">
@@ -78,8 +108,18 @@ export default function Hero() {
                     {/* Sticker 4: Bottom Right of Results - "Marketing" (Purple) */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0, rotate: 10 }}
-                        animate={{ opacity: 1, scale: 1, rotate: 5 }}
-                        transition={{ duration: 0.5, delay: 0.6, type: "spring" }}
+                        animate={{
+                            opacity: 1,
+                            scale: 1,
+                            rotate: 5,
+                            y: [0, 10, 0]
+                        }}
+                        transition={{
+                            opacity: { duration: 0.5, delay: 0.6 },
+                            scale: { duration: 0.5, delay: 0.6, type: "spring" },
+                            rotate: { duration: 0.5, delay: 0.6 },
+                            y: { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }
+                        }}
                         className="absolute bottom-8 right-10 md:right-[20%] z-20 hidden md:block"
                     >
                         <div className="bg-[#c7caff] text-black px-5 py-2 rounded-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer transform -rotate-6">
@@ -88,40 +128,45 @@ export default function Hero() {
                     </motion.div>
 
 
-                    <h1 className="font-anton text-[76px] md:text-[124px] leading-[0.85] text-white uppercase tracking-tight flex flex-col items-center">
-                        <motion.span
-                            initial={{ y: 100, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.8, ease: "easeOut" }}
-                        >
-                            Transforming
-                        </motion.span>
-                        <div className="flex flex-wrap justify-center gap-x-4 md:gap-x-6">
+                    <h1 className="font-anton text-[60px] md:text-[90px] leading-[1.1] text-white uppercase tracking-tight flex flex-col items-center gap-4">
+                        <div className="overflow-hidden">
                             <motion.span
-                                initial={{ y: 100, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-                                className="text-[#b4dbff]"
+                                initial={{ y: "100%" }}
+                                animate={{ y: 0 }}
+                                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                                className="block"
+                            >
+                                Transforming
+                            </motion.span>
+                        </div>
+                        <div className="flex flex-wrap justify-center gap-x-4 md:gap-x-6 overflow-hidden">
+                            <motion.span
+                                initial={{ y: "100%" }}
+                                animate={{ y: 0 }}
+                                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                                className="text-[#b4dbff] block"
                             >
                                 Ideas Into
                             </motion.span>
                             <motion.span
-                                initial={{ y: 100, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-                                className="text-white"
+                                initial={{ y: "100%" }}
+                                animate={{ y: 0 }}
+                                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                                className="text-white block"
                             >
                                 Real World
                             </motion.span>
                         </div>
-                        <motion.span
-                            initial={{ y: 100, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                            className="text-[#fdf070]"
-                        >
-                            Results
-                        </motion.span>
+                        <div className="overflow-hidden">
+                            <motion.span
+                                initial={{ y: "100%" }}
+                                animate={{ y: 0 }}
+                                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                                className="text-[#fdf070] block"
+                            >
+                                Results
+                            </motion.span>
+                        </div>
                     </h1>
                 </div>
 

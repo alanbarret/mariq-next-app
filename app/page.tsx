@@ -26,7 +26,7 @@ export default function Home() {
       <Testimonials />
       <Footer />
 
-      <FeatureChecklist />
+      {/* <FeatureChecklist /> */}
     </main>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
 import { useRef } from "react";
 
 const PROJECTS = [
@@ -90,13 +90,16 @@ function Card({ i, title, category, image, color, progress, range, targetScale }
     });
 
     const imageScale = useTransform(scrollYProgress, [0, 1], [2, 1]);
-    const scale = useTransform(progress, range, [1, targetScale]);
+
+    // Smooth Animation Logic
+    const targetScaleTransformed = useTransform(progress, range, [1, targetScale]);
+    const scale = useSpring(targetScaleTransformed, { stiffness: 60, damping: 20, mass: 0.5 });
 
     return (
         <div ref={container} className="h-screen flex items-center justify-center sticky top-0">
             <motion.div
                 style={{ scale, backgroundColor: color, top: `calc(-5vh + ${i * 25}px)` }}
-                className="flex flex-col relative w-[90vw] md:w-[1000px] h-[70vh] rounded-[30px] overflow-hidden shadow-2xl origin-top border border-black/5"
+                className="flex flex-col relative w-[95vw] md:w-[1250px] h-[550px] rounded-[30px] overflow-hidden shadow-2xl origin-top border border-black/5"
             >
                 <div className="h-full w-full flex flex-col md:flex-row items-center justify-center">
 
