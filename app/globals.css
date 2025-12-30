@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Exact Tokens from Template */
+  --token-dark: #070515;
+  --token-white: #ffffff;
+  --token-orange: #ff5f2e;
+  --token-light-blue: #b4dbff;
+  --token-yellow: #fdf070;
+  --token-lime: #c6ff7c;
+  --token-off-white: #f8f8f8;
+  --token-lavender: #c7caff;
+  --token-pink: #f6c2f4;
+  --token-cream: #fdfae7;
+  --token-gray: #636363;
+
+  /* Font Families - Matching imports in layout.tsx */
+  --font-anton: 'Anton', sans-serif;
+  --font-urbanist: 'Urbanist', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-geist: 'Geist', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-background: var(--token-white);
+  --color-foreground: var(--token-dark);
+
+  /* Custom Colors */
+  --color-main-dark: var(--token-dark);
+  --color-white: var(--token-white);
+  --color-orange: var(--token-orange);
+  --color-light-blue: var(--token-light-blue);
+  --color-yellow: var(--token-yellow);
+  --color-lime: var(--token-lime);
+  --color-off-white: var(--token-off-white);
+  --color-lavender: var(--token-lavender);
+  --color-pink: var(--token-pink);
+  --color-cream: var(--token-cream);
+  --color-gray: var(--token-gray);
+
+  /* Fonts */
+  --font-anton: var(--font-anton);
+  --font-urbanist: var(--font-urbanist);
+  --font-inter: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Boilerplate */
+html {
+  font-size: 95%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-inter);
+}
+
+
+/* Utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-stroke-black {
+  -webkit-text-stroke: 1px black;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1px white;
+}
+
+/* Keyframes for Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
 }
